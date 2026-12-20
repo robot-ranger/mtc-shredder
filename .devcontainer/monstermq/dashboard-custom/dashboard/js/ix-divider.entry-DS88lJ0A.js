@@ -1,0 +1,1 @@
+import{b as r,c as s,d as t}from"./ix-init.js";const o=()=>":host{display:block;position:relative;width:100%;border-bottom:0.0625rem solid var(--theme-color-x-weak-bdr);margin:0.25rem 0px}",a=class{constructor(e){r(this,e)}render(){return s(t,{key:"ca814e8d386105be46954dfba6ae6f9a0c8ba4a9"})}};a.style=o();export{a as ix_divider};

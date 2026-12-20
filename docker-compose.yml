@@ -1,0 +1,43 @@
+services:
+  shredder:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - monstermq
+    environment:
+      AGENT_URL: ${AGENT_URL:-http://demo.mtconnect.org}
+      BROKER_HOST: monstermq
+      BROKER_PORT: "1883"
+      BROKER_USERNAME: ${BROKER_USERNAME:-Admin}
+      BROKER_PASSWORD: ${BROKER_PASSWORD:-Admin}
+      TOPIC_PREFIX: ${TOPIC_PREFIX:-shredder}
+
+  monstermq:
+    image: rocworks/monstermq:latest
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "1883:1883"
+      - "4000:4000"
+      - "3000:3000"
+    volumes:
+      - ./.devcontainer/monstermq/config.yaml:/app/config.yaml
+      - ./.devcontainer/monstermq/dashboard-custom:/app/dashboard-custom
+      - ./.devcontainer/monstermq/hmi-data:/app/hmi-data
+    env_file:
+      - .env
+
+  db:
+    image: postgres:latest
+    restart: unless-stopped
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./.devcontainer/db-init:/docker-entrypoint-initdb.d
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: postgres
+
+volumes:
+  postgres-data:

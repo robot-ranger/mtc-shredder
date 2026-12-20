@@ -1,0 +1,79 @@
+TCP: 1883
+WS: 9000
+
+MaxMessageSizeKb: 512
+QueuedMessagesEnabled: true
+
+DefaultStoreType: POSTGRES
+SessionStoreType: POSTGRES
+RetainedStoreType: POSTGRES
+ConfigStoreType: POSTGRES
+
+# SQLite configuration
+SQLite:
+  Path: "sqlite"
+  EnableWAL: true  # Set to true for better performance, false for easier multi-client access
+
+# PostgreSQL configuration (reuses the devcontainer's "db" service)
+Postgres:
+  Url: jdbc:postgresql://db:5432/monster
+  User: postgres
+  Pass: postgres
+
+# MCP Server configuration
+MCP:
+  Enabled: true
+  Port: 3000
+
+GraphQL:
+  Enabled: true
+  Port: 4000
+  Path: /graphql
+
+# User Management configuration
+UserManagement:
+  Enabled: true  # Set to true to enable user authentication and ACL
+  PasswordAlgorithm: bcrypt
+  CacheRefreshInterval: 60  # seconds
+  DisconnectOnUnauthorized: true
+
+Metrics:
+  Enabled: true
+  RetentionHours: 1   # Default 1 hour
+  CollectionInterval: 10  # Collection interval in seconds (default: 1)
+
+Dashboard:
+  Enabled: true
+  Path: /app/dashboard-custom/dashboard
+
+HMI:
+  Enabled: true
+  Path: /app/hmi-data
+
+Logging:
+  Mqtt:
+    Enabled: true          # Enable MQTT log publishing to $SYS/syslogs/<node>/<level> topics
+  Memory:
+    Enabled: true         # Enable in-memory log storage (circular buffer)
+    Entries: 1000          # Maximum number of log entries to store in memory
+
+I3x:
+  Enabled: true
+  Port: 3002
+  DefaultArchiveGroup: SCADA
+
+# GenAI Configuration
+GenAI:
+  Enabled: true
+  # Providers:
+  #   # Gemini:
+  #   #   ApiKey: "${GENAI_GEMINI_API_KEY}"
+  #   Claude:
+  #     ApiKey: "${GENAI_CLAUDE_API_KEY}"
+  #   # OpenAI:
+  #   #   ApiKey: "${GENAI_OPENAI_API_KEY}"
+  #   # Ollama:
+  #   #   BaseUrl: http://localhost:11434
+  # Assistant:
+  #   Provider: "claude"
+  #   Model: "claude-sonnet-5"

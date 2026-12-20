@@ -1,0 +1,14 @@
+{
+  "adminToken": "admin",
+  "brokers": [
+    {
+      "name": "SCADA",
+      "host": "scada",
+      "port": 4000,
+      "tls": false,
+      "endpoint": "/graphql",
+      "default": true
+    }
+  ],
+  "version": 1784986305065
+}

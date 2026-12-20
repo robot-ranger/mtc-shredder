@@ -1,0 +1,1 @@
+import{b as e,c as t,d as n}from"./ix-init.js";const l=()=>":host{display:block}",i=class{constructor(s){e(this,s),this.contentVisible=!1}render(){return t(n,{key:"002fbfde1a46839d622af7fb2be6dff5ca99aa87"},this.contentVisible?t("slot",null):null)}};i.style=l();export{i as ix_flip_tile_content};
